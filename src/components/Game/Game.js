@@ -13,8 +13,8 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 // Cheap and dirty way to have "empty" slots - no class name so all cells render plain
-const initialGuesses = range(0, NUM_OF_GUESSES_ALLOWED).map((item) => {
-  return range(0, 5).map((j) => {
+const initialGuesses = range(0, NUM_OF_GUESSES_ALLOWED).map(() => {
+  return range(0, 5).map(() => {
     return { letter: "", status: "" };
   });
 });

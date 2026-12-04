@@ -7,7 +7,10 @@ function ResultsBanner({ winner, guessCount, answer }) {
         {winner && (
           <>
             <strong>Congratulations!</strong> Got it in{" "}
-            <strong>{guessCount} guesses</strong>.
+            <strong>
+              {guessCount} guess{guessCount === 1 ? "" : "es"}
+            </strong>
+            .
           </>
         )}
         {!winner && (
