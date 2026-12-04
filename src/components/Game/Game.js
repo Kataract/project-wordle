@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 
-import { sample } from '../../utils';
+import { sample, range } from "../../utils";
 import { WORDS } from '../../data';
+import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
 
 import GuessForm from "../GuessForm/GuessForm";
 import GuessList from "../GuessList/GuessList";
@@ -11,17 +12,20 @@ const answer = sample(WORDS);
 // To make debugging easier, we'll log the solution in the console.
 console.info({ answer });
 
+// Cheap and dirty way to have "empty" slots - initial list is just empty strings of 5 spaces
+const initialGuesses = range(0, NUM_OF_GUESSES_ALLOWED).map(
+  (item, index) => (item[index] = "     ")
+);
+
 function Game() {
-  const [guess, setGuess] = useState("");
-  const [guessList, setGuessList] = useState([]);
+  const [guessList, setGuessList] = useState(initialGuesses);
   return (
     <>
       <GuessList guessList={guessList} />
       <GuessForm
-        guess={guess}
-        setGuess={setGuess}
         guessList={guessList}
         setGuessList={setGuessList}
+        maxGuesses={NUM_OF_GUESSES_ALLOWED}
       />
     </>
   );
