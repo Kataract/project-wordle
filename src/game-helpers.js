@@ -53,3 +53,15 @@ export function checkGuess(guess, answer) {
 
   return result;
 }
+
+export function checkWinner(result) {
+  // Winning is defined as result only having "correct" values for `status`
+  // Filter to correct status; should have result.length many for a win
+  const statuses = result.filter((item) => item.status === "correct");
+
+  if (!statuses || statuses.length !== result.length) {
+    return false;
+  }
+
+  return true;
+}
