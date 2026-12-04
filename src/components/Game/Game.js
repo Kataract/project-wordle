@@ -12,10 +12,12 @@ const answer = sample(WORDS);
 // To make debugging easier, we'll log the solution in the console.
 console.info({ answer });
 
-// Cheap and dirty way to have "empty" slots - initial list is just empty strings of 5 spaces
-const initialGuesses = range(0, NUM_OF_GUESSES_ALLOWED).map(
-  (item, index) => (item[index] = "     ")
-);
+// Cheap and dirty way to have "empty" slots - no class name so all cells render plain
+const initialGuesses = range(0, NUM_OF_GUESSES_ALLOWED).map((item) => {
+  return range(0, 5).map((j) => {
+    return { letter: "", status: "" };
+  });
+});
 
 function Game() {
   const [guessList, setGuessList] = useState(initialGuesses);
@@ -23,6 +25,7 @@ function Game() {
     <>
       <GuessList guessList={guessList} />
       <GuessForm
+        answer={answer}
         guessList={guessList}
         setGuessList={setGuessList}
         maxGuesses={NUM_OF_GUESSES_ALLOWED}

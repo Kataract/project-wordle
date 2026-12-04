@@ -1,12 +1,12 @@
 import React from "react";
 
-function Guess({ guess }) {
+function Guess({ validatedGuess }) {
   return (
     <p className="guess">
-      {guess.split("").map((g) => {
+      {validatedGuess.map((g) => {
         return (
-          <span key={crypto.randomUUID()} className="cell">
-            {g}
+          <span key={crypto.randomUUID()} className={`cell ${g.status}`}>
+            {g.letter}
           </span>
         );
       })}

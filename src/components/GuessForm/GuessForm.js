@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 
-function GuessForm({ guessList, setGuessList, maxGuesses }) {
+import { checkGuess } from "../../game-helpers";
+
+function GuessForm({ answer, guessList, setGuessList, maxGuesses }) {
   const [guessCount, setGuessCount] = useState(0);
   const [guess, setGuess] = useState("");
   return (
@@ -8,10 +10,14 @@ function GuessForm({ guessList, setGuessList, maxGuesses }) {
       className="guess-input-wrapper"
       onSubmit={(event) => {
         event.preventDefault();
+        if (guessCount >= maxGuesses) return;
+
+        // Validate guess
+        const result = checkGuess(guess, answer);
 
         // Update list
         const nextGuessList = [...guessList];
-        nextGuessList[guessCount] = guess;
+        nextGuessList[guessCount] = result;
         setGuessList(nextGuessList);
 
         // Increase guess count

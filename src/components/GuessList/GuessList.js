@@ -6,7 +6,7 @@ function GuessList({ guessList }) {
   return (
     <div className="guess-results">
       {guessList.map((guess) => {
-        return <Guess key={crypto.randomUUID()} guess={guess ? guess : []} />
+        return <Guess key={crypto.randomUUID()} validatedGuess={guess} />
       })}
     </div>
   );
