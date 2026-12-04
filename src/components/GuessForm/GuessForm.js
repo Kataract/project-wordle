@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 
-function GuessForm() {
-  const [guess, setGuess] = useState("");
+function GuessForm({ guess, setGuess, guessList, setGuessList }) {
   return (
     <form
       className="guess-input-wrapper"
       onSubmit={(event) => {
         event.preventDefault();
+        const nextGuessList = [...guessList, guess];
+        setGuessList(nextGuessList);
         console.log(guess);
         setGuess("");
       }}
